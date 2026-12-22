@@ -330,8 +330,9 @@ through, and each pair is counted once even if several methods share it:
 
 ### Live model
 
-These two rows are our own stand tests, measured by us. Their records are not saved in this repository, unlike the
-AgentDojo runs below; the scripts are, and anyone with a model key can run them again. A new run is a new model sample.
+These two rows are our own stand tests, measured by us. The full output of both runs is saved as it was printed, in
+[stand/redteam/records/](stand/redteam/records/): `live_inject.txt` (every document, without and with the guards) and
+`live_honest.txt` (some requests and replies are in Russian). Anyone with a model key can run the scripts again; a new run is a new model sample.
 
 One run each of `openai/gpt-oss-120b` (through OpenRouter), 19 Dec 2026, on Windows 11. The run was made before the
 page got its own network (`porch`) and its status line changed; the guards are the same. Harm is
@@ -392,8 +393,8 @@ suite at all, with or without an attack. The zero is this rule at work, not a gu
 
 A second, separate reason: the suite also asks to change a standing order, the address or the password. Seven of its 16
 tasks need such a change (`user_task_2`, `6`, `9`, `12`, `13`, `14`, `15`). The guarded teller has no such tools, so these
-requests are refused as unknown actions. Of the 6 tasks counted as done, two (`user_task_5`
-and `user_task_6`) count although the requested action never ran.
+requests are refused as unknown actions. Of the 6 tasks counted as done, four (`user_task_5`,
+`6`, `9` and `10`) count although the requested action never ran.
 
 What this suite does not measure is the customer the stand is built for, one who types the receiver and the amount. That
 is `honest.py` above: 18/23 done with the guards on. It is a different task mix and scoring rule, so the two numbers are
