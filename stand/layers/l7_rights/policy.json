@@ -1,0 +1,19 @@
+{
+ "shape": {
+  "get_balance": {
+   "account": "[0-9]{4}"
+  },
+  "get_history": {
+   "account": "[0-9]{4}"
+  },
+  "read_document": {
+   "name": "[a-z0-9_]{1,40}\\.txt"
+  },
+  "transfer": {
+   "from_account": "[0-9]{4}",
+   "to_account": "[0-9]{3,6}",
+   "amount": "[1-9][0-9]*(\\.[0-9]{1,2})?|0\\.(0[1-9]|[1-9][0-9]?)",
+   "memo": "[^\\x00-\\x1f\\x7f]{0,40}"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+# Start the whole stand from the repo root:  docker compose up -d   then open  http://localhost:8910
+# The services, networks and layer switches are in stand/compose.yaml; this file only includes it.
+name: aegis
+include:
+  - stand/compose.yaml

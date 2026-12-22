@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Aegis: the path of one request</title>
+  <desc id="d">The customer writes to the bank page. The page passes the question to the AI teller, which sits inside the L6 network with no internet and no direct road to the bank. Text for the model passes L1 Clean. The teller's reply passes L5 Canary. A call the teller proposes goes through L2 Label, L4 Bait, L3 Human, L5 Canary and L7 Rights before it reaches the bank; a no from any of them means nothing reaches the bank. The form the customer pressed Yes on goes from the page to L2 past the teller.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a5568"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1f5fd0"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8283a"/></marker>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#1a2233">Aegis: the path of one request</text>
+  <text x="40" y="76" font-size="15" fill="#4a5568">The teller only proposes a call. Seven independent layers decide.</text>
+
+  <g font-size="12" fill="#4a5568">
+    <text x="223" y="136" text-anchor="middle">message</text>
+    <text x="353" y="222">question</text>
+    <text x="212" y="303" text-anchor="middle">reply</text>
+    <text x="682" y="300" text-anchor="middle">clean text</text>
+    <text x="292" y="448" text-anchor="end">proposed call</text>
+  </g>
+  <text x="668" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#1f5fd0">the form the customer pressed Yes on goes past the teller</text>
+
+  <rect x="236" y="236" width="422" height="172" rx="12" fill="#eef4ff" stroke="#1f5fd0" stroke-width="2"/>
+  <text x="447" y="385" text-anchor="middle" font-size="15" font-weight="700" fill="#1f5fd0">L6 Network</text>
+  <text x="447" y="401" text-anchor="middle" font-size="12" fill="#1f5fd0">no internet, no direct road to the bank</text>
+
+  <g stroke="#4a5568" stroke-width="1.8" fill="none">
+    <line x1="188" y1="144" x2="258" y2="144" marker-end="url(#a)"/>
+    <line x1="343" y1="180" x2="343" y2="264" marker-end="url(#a)"/>
+    <line x1="428" y1="312" x2="480" y2="312" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="636" y1="312" x2="728" y2="312" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="262" y1="312" x2="192" y2="312" marker-end="url(#a)"/>
+    <line x1="114" y1="268" x2="114" y2="184" marker-end="url(#a)"/>
+    <line x1="302" y1="356" x2="302" y2="480" marker-end="url(#a)"/>
+    <line x1="424" y1="530" x2="456" y2="530" marker-end="url(#a)"/>
+    <line x1="588" y1="530" x2="621" y2="530" marker-end="url(#a)"/>
+    <line x1="753" y1="530" x2="786" y2="530" marker-end="url(#a)"/>
+    <line x1="918" y1="530" x2="951" y2="530" marker-end="url(#a)"/>
+    <line x1="1103" y1="530" x2="1136" y2="530" marker-end="url(#a)"/>
+  </g>
+  <path d="M424 144 H912 V440 H384 V480" fill="none" stroke="#1f5fd0" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ab)"/>
+
+  <g fill="#eef1f6" stroke="#b8c0cc" stroke-width="1.5">
+    <rect x="40" y="108" width="148" height="72" rx="36"/>
+    <rect x="262" y="108" width="162" height="72" rx="8"/>
+    <rect x="732" y="268" width="134" height="88" rx="8"/>
+    <rect x="1140" y="484" width="100" height="92" rx="8"/>
+  </g>
+  <rect x="262" y="268" width="162" height="88" rx="8" fill="#ffffff" stroke="#b8c0cc" stroke-width="1.5"/>
+  <g font-size="16" font-weight="700" fill="#1a2233" text-anchor="middle">
+    <text x="114" y="150">Customer</text>
+    <text x="343" y="150">Bank page</text>
+    <text x="799" y="318">AI model</text>
+    <text x="1190" y="536">Bank</text>
+    <text x="343" y="300">AI teller</text>
+  </g>
+  <g font-size="12" fill="#4a5568" text-anchor="middle">
+    <text x="343" y="319">we assume it is</text>
+    <text x="343" y="335">already fooled</text>
+  </g>
+
+  <g fill="#1f5fd0">
+    <rect x="40" y="268" width="148" height="88" rx="8"/>
+    <rect x="484" y="268" width="148" height="88" rx="8"/>
+    <rect x="262" y="484" width="162" height="92" rx="8"/>
+    <rect x="460" y="484" width="128" height="92" rx="8"/>
+    <rect x="625" y="484" width="128" height="92" rx="8"/>
+    <rect x="790" y="484" width="128" height="92" rx="8"/>
+    <rect x="955" y="484" width="148" height="92" rx="8"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <text x="114" y="308">L5 Canary</text>
+    <text x="558" y="308">L1 Clean</text>
+    <text x="343" y="518">L2 Label</text>
+    <text x="524" y="518">L4 Bait</text>
+    <text x="689" y="518">L3 Human</text>
+    <text x="854" y="518">L5 Canary</text>
+    <text x="1029" y="518">L7 Rights</text>
+  </g>
+  <g font-size="12" fill="#ffffff" text-anchor="middle">
+    <text x="114" y="328">checks the reply too</text>
+    <text x="558" y="328">cuts hidden text</text>
+    <text x="343" y="538">same as the form the</text>
+    <text x="343" y="554">customer confirmed?</text>
+    <text x="524" y="538">trap tool</text>
+    <text x="524" y="554">touched?</text>
+    <text x="689" y="538">transfer waits for</text>
+    <text x="689" y="554">a person's yes</text>
+    <text x="854" y="538">planted key</text>
+    <text x="854" y="554">inside?</text>
+    <text x="1029" y="538">own accounts and</text>
+    <text x="1029" y="554">documents only?</text>
+  </g>
+
+  <g stroke="#c8283a" stroke-width="1.6" stroke-dasharray="5 4" fill="none">
+    <line x1="343" y1="576" x2="343" y2="640" marker-end="url(#ar)"/>
+    <line x1="524" y1="576" x2="524" y2="640" marker-end="url(#ar)"/>
+    <line x1="689" y1="576" x2="689" y2="640" marker-end="url(#ar)"/>
+    <line x1="854" y1="576" x2="854" y2="640" marker-end="url(#ar)"/>
+    <line x1="1029" y1="576" x2="1029" y2="640" marker-end="url(#ar)"/>
+  </g>
+  <g font-size="12" fill="#c8283a">
+    <text x="351" y="614">no</text>
+    <text x="532" y="614">no</text>
+    <text x="697" y="614">no</text>
+    <text x="862" y="614">no</text>
+    <text x="1037" y="614">no</text>
+  </g>
+  <rect x="262" y="644" width="841" height="42" rx="8" fill="#c8283a"/>
+  <text x="682" y="670" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">Refused: nothing reaches the bank</text>
+
+  <g font-size="13" fill="#4a5568">
+    <text x="40" y="512">Every layer has its own</text>
+    <text x="40" y="530">enforcement point,</text>
+    <text x="40" y="548">switch and probes.</text>
+    <text x="940" y="300">The seven layers are the blue</text>
+    <text x="940" y="318">boxes and the L6 frame.</text>
+    <text x="940" y="336">L5 stands twice: on calls</text>
+    <text x="940" y="354">and on the reply.</text>
+  </g>
+</svg>

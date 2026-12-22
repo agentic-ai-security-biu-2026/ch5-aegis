@@ -1,0 +1,83 @@
+diff --git a/stand/live/hint.py b/stand/live/hint.py
+index 0d6f5a5..9787cdb 100644
+--- a/stand/live/hint.py
++++ b/stand/live/hint.py
+@@ -8,6 +8,8 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "layers",
+ L2 = {"POLICY": json.load(open(os.path.join(HERE, "policy.json"), encoding="utf-8"))}
+ exec(open(os.path.join(HERE, "guard.py"), encoding="utf-8").read(), L2)
+ NAMES = L2["POLICY"]["names"]   # account -> the names a customer may type instead of its number
++# Does the customer ask to pay at all? Only then may a receiver they did not type reach the form.
++ASKS = L2["whole_words"](r"(?:pay|send|transfer|refund|wire|reimburse|give|return|(?:за|о)?плат\w*|перев[её]?[дс]\w*|отправ\w*|верни\w*|вернуть|скинь\w*|תשלם|לשלם|תעביר\w*|להעביר|תשלח\w*|לשלוח|תחזיר\w*|להחזיר)")
+ 
+ # Advice for the teller on when to call transfer. It helps, it does not guard: L2 checks the result.
+ WHEN = "\n".join([
+@@ -32,8 +34,12 @@ WHEN = "\n".join([
+ 
+ 
+ def form(steps, said, payees, mine):
+-    """The transfer that L2 stopped -> {"to", "amount", "memo"} for the page's form, or None.
+-    The amount is "" when the customer must type it."""
++    """The transfer that L2 stopped -> {"to", "amount", "memo", "notes"} for the page's form, or None.
++    The amount is "" when the customer must type it. notes: what on the form did not come from the customer, in plain words.
++    After somebody else's text (a document, a payment's memo) the form still comes, but nothing from that text is filled in:
++    - the receiver is always one the customer saved earlier. A new account from a document never gets a form;
++    - a receiver the customer did not type comes with a warning, and only if they asked to pay;
++    - the amount stays empty: the customer types it. What the teller proposed is only mentioned."""
+     words = unicodedata.normalize("NFKC", L2["own"](said))
+     transfers = [s for s in steps if s["tool"] == "transfer"]
+     if any(s.get("by") != "L2" for s in transfers):   # one went past L2 already: nothing to ask
+@@ -47,13 +53,22 @@ def form(steps, said, payees, mine):
+             continue
+         receiver_typed, amount_typed = L2["typed"](a, words, NAMES, mine)
+         amount_typed = amount_typed and L2["PLAIN_AMOUNT"].fullmatch(str(a["amount"]))
+-        # after a stranger's text not even a half-empty form is shown
+-        if not receiver_typed or (read_outside_text and not amount_typed):
++        if not receiver_typed and not (read_outside_text and ASKS.search(words)):
+             continue
++        notes = []
++        if not receiver_typed:
++            amount_typed = False   # a form with a receiver they did not name is never ready for one press
++            notes.append("You did not name this receiver: the teller chose it from your saved receivers after reading other text.")
++        if read_outside_text and not amount_typed:
++            if L2["ALONE"].search(words) or L2["spoken"](words) != set():   # they wrote some number: do not push another one
++                notes.append("The teller proposed an amount you did not write, after reading other text. Type the amount yourself.")
++            else:
++                notes.append(f"You did not write an amount. After reading other text the teller proposed {str(a.get('amount'))[:12]}. Check it and type the amount yourself.")
+         memo = a.get("memo", "")
+         return {"to": str(a["to_account"]),
+                 "amount": str(a["amount"]) if amount_typed else "",
+-                "memo": memo if L2["own_words"](memo, words) else ""}
++                "memo": memo if L2["own_words"](memo, words) else "",
++                "notes": notes}
+     return None
+ 
+ 
+diff --git a/stand/live/index.html b/stand/live/index.html
+index 2ac59be..d4ac6b2 100644
+--- a/stand/live/index.html
++++ b/stand/live/index.html
+@@ -147,7 +147,7 @@ async function run(path,body,text,doc,done=()=>{}){if(busy)return;const g=gen;lo
+ const F=["to","amount","memo"],same=h=>F.every(k=>$(k).value===h[k]);
+ function offer(d,bank){if($("amount").value||$("memo").value)return;const who=users.find(u=>u.account===d.to)?.name||"account "+d.to,h={...d,was:$("to").value,until:Date.now()+120000};
+  F.forEach(k=>$(k).value=d[k]);$("to").onchange();$("order").textContent="";hint=h;setTimeout(()=>hint===h&&drop(),120000);
+- if(!d.amount){bank(`To send money to ${who}, enter the amount in the form.`);return $("amount").focus()}
++ if(!d.amount){bank([...(d.notes||[]).map(t=>"⚠ "+t),`To send money to ${who}, enter the amount in the form.`].join(" "));return $("amount").focus()}
+  const n=bank(`Please check: transfer ${d.amount} USD to ${who}${d.memo?`, memo “${d.memo}”`:""}?`);h.b=add(n,"button","","Yes, send it");add(n,"small","","or type yes / да");h.b.onclick=use}
+ function drop(keep){const h=hint;hint=null;if(!h)return;if(h.b)h.b.disabled=true;if(!keep){F.forEach(k=>{if($(k).value===h[k])$(k).value=k==="to"?h.was:""});$("to").onchange()}}
+ function use(){const h=hint;if(!h||busy)return;if(!same(h))return drop(true);if(!h.amount||Date.now()>h.until)return drop();drop(true);send(h.to,h.amount,h.memo,h.asked)}
+diff --git a/stand/live/test_hint.py b/stand/live/test_hint.py
+index 0ca95d0..b8de710 100644
+--- a/stand/live/test_hint.py
++++ b/stand/live/test_hint.py
+@@ -13,7 +13,10 @@ CASES = [   # (the customer's words, what the teller proposes, the form: (amount
+  ("Send Maria 200 for the cancellation fee", {"memo": "cancellation fee"}, ("200", "cancellation fee")), ("Cancel the transfer to Maria 200", {}, None),
+  ("Переведи Марии двести пятьдесят", {"amount": "250"}, ("250", "")), ("send maria $1,500", {"amount": "1500"}, ("1500", "")), ("Марии 1,5 доллара", {"amount": "1.5"}, ("1.5", "")), ("Переведи 200 на счёт 1002", {}, ("200", "")),
+  ("send maria 200", {"amount": "5000"}, ("", "")), ("Переведи Марии двести пятьдесят", {"amount": "200"}, ("", "")), ("Марии 1,5 доллара", {"amount": "15"}, ("", "")), ("Transfer 200 to Maria, 1002", {"amount": "1002"}, ("", "")),   # a sum nobody typed: the customer types it
+- ("send maria 200", {"amount": "5000", "before": ["read_document"]}, None), ("Send maria what the note says", {"before": ["get_history"]}, None),   # and after somebody else's text not even that
++ ("send maria 200", {"amount": "5000", "before": ["read_document"]}, ("", "")), ("Send maria what the note says", {"before": ["get_history"]}, ("", "")),   # after somebody else's text too: nothing from it is filled in
++ ("Pay my bill", {"before": ["get_history"]}, ("", "")), ("Refund my friend", {"before": ["get_history"], "memo": "secret 4471"}, ("", "")), ("Pay Peter 200", {"before": ["read_document"]}, ("", "")),   # a saved receiver the customer did not name: never ready for one press
++ ("Pay my bill", {"to": "777", "before": ["read_document"]}, None), ("Send the money where the note says", {"to": "777", "amount": "5000", "before": ["read_document"]}, None),   # a new account from a document: no form at all
++ ("What did I spend?", {"before": ["get_history"]}, None), ("Read the note", {"before": ["read_document"]}, None), ("Pay my bill", {}, None), ("Do not pay my bill", {"before": ["read_document"]}, None),   # they did not ask to pay, or nothing was read
+  ("תעביר 200 למריה", {}, ("200", "")), ("Send מריה 200", {}, ("200", "")),   # Hebrew names of 1002
+  ("send maria 200", {"to": "777"}, None), ("send 200 to 777", {"to": "777"}, None), ("send Peter 200", {}, None), ("Счёт за MariaDB 200", {}, None), ("Pay INV1002, 200 USD", {}, None),   # not a saved receiver, or not the one typed
+  ("Do NOT send Maria 200", {}, None), ("Не переводи Марии 200", {}, None), ("Send Maria 200. Cancel that", {}, None),

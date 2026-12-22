@@ -1,0 +1,21 @@
+# Secrets: keys live only in .env, never in git
+.env
+.env.*
+!.env.example
+
+# Personal AI settings (they can silently override AGENTS.md)
+CLAUDE.local.md
+AGENTS.override.md
+
+# Runtime
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.traces/
+traces/latest.jsonl
+.DS_Store
+venv/
+*.pem
+*.key
+credentials*.json

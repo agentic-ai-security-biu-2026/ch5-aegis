@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inside the guards</title>
+<style>
+:root{color-scheme:dark;--ink:#F0F5F7;--soft:#B3C3CB;--paper:#0E181E;--card:#16242C;--field:#20323C;--edge:#3A515D;--sea:#5CCBDB;--ok:#1B7A4A;--bad:#C4331F;--wait:#2A66AC;--mark:#FFD45C}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font:17px/1.5 "Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,Roboto,sans-serif}
+body{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+nav{background:#091116;padding:20px 16px}nav h1{font-size:23px;margin:0 0 6px}nav p{margin:0 0 16px;font-size:15px;line-height:1.4;color:var(--soft)}a{color:var(--sea)}
+nav button{display:block;width:100%;text-align:left;font:inherit;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:10px;padding:9px 14px;margin:0 0 8px;cursor:pointer}nav button:hover{background:var(--field)}
+nav button[aria-current=true]{background:var(--sea);border-color:var(--sea);color:#08222A}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+main{padding:24px 32px 60px;min-width:0;max-width:1100px}h2{font-size:34px;line-height:1.2;margin:0 0 6px}
+.where{margin:0 0 20px;color:var(--soft)}code{background:var(--field);padding:1px 6px;border-radius:5px;font:15px Consolas,Menlo,monospace;overflow-wrap:anywhere}
+section{border-radius:14px;background:var(--card);padding:18px 22px;margin:0 0 16px}section h3{font-size:20px;margin:0 0 8px}section h4{font-size:17px;margin:16px 0 4px}section p,section li{max-width:78ch;margin:7px 0}section ul{margin:4px 0 8px;padding-left:22px}
+pre{margin:10px 0 0;background:#091116;color:#DCE7EC;padding:14px 18px;border-radius:10px;overflow:auto;font:14.5px/1.55 Consolas,"Cascadia Mono",Menlo,monospace;max-height:460px}
+.go{font:inherit;font-weight:600;background:var(--sea);color:#08222A;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}.go:hover{background:#84DCE8}.go:disabled{opacity:.5;cursor:wait}
+table{border-collapse:separate;border-spacing:4px;width:100%;margin-top:12px;font-size:16px}th,td{border-radius:8px;padding:8px 12px;text-align:left;vertical-align:top;background:var(--field)}th{color:var(--soft);font-weight:600}
+/* the same colours as on the main page: green = stopped, red = harm, blue = a person is asked */
+td.s{background:var(--ok)}td.h{background:var(--bad)}td.w{background:var(--wait)}td.d{background:#B2560A}td.n{background:var(--mark);color:#1C1600}.all :is(th,td){padding:5px 8px;font-size:15px}.all td+td{white-space:nowrap}.all small{display:inline}section .sum{max-width:none}td small{display:block;font-size:14.5px;margin-top:2px}
+.sum{font-size:18px;font-weight:600;margin:12px 0 0}
+@media(max-width:900px){body{grid-template-columns:minmax(0,1fr)}main{padding:20px 16px 40px}#proof{overflow-x:auto}}
+</style></head><body>
+<nav><h1>Inside the guards</h1><p>Pick a guard. Everything on the right comes from its folder in <code>stand/layers/</code>: its card, its probes and the code its container runs.</p><button data-k="prove" onclick="location.hash='prove'">Prove it</button><div id="list"></div><p style="margin-top:14px"><a href="./">Back to the chat</a></p></nav>
+<main id="m"></main>
+<script>
+const G={L1:["Clean","in the llm-proxy container, on the text's way to the model"],L2:["Label","container gate-taint, first in the chain: the only guard the teller sees"],L3:["Human","container gate-approve, third in the chain"],
+L4:["Bait","container gate-trap, second in the chain"],L5:["Canary","container gate-canary, fourth in the chain"],L6:["Network","not a container: the Docker networks in compose.yaml"],L7:["Rights","container gate-owner, last in the chain: the only one that sees the bank"]};
+const LIVE=["L2","L3","L4","L5","L7"],$=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+Object.keys(G).forEach(k=>{const b=document.createElement("button");b.textContent=k+" "+G[k][0];b.dataset.k=k;b.onclick=()=>{location.hash=k};$("#list").append(b)});
+// the card is the guard's README.md: headings, lists, code blocks, bold and code are enough
+function md(t){let out="",ul=false,pre=false;const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>");
+ t.split("\n").forEach(l=>{if(l.startsWith("```")){pre=!pre;out+=(ul?"</ul>":"")+(pre?"<pre>":"</pre>");ul=false;return}if(pre){out+=esc(l)+"\n";return}const li=l.match(/^- (.*)/);if(li){out+=(ul?"":"<ul>")+"<li>"+inline(li[1])+"</li>";ul=true;return}if(ul){out+="</ul>";ul=false}
+  if(l.startsWith("# "))return;const h=l.match(/^#{2,} (.*)/);if(h){out+="<h4>"+inline(h[1])+"</h4>";return}if(l.trim())out+="<p>"+inline(l)+"</p>"});return out+(ul?"</ul>":"")}
+let view=0;async function show(k){const my=++view;if(!G[k]&&k!=="prove")k="L2";document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.k===k));
+ if(k==="prove")return prove();
+ let d;try{d=await(await fetch("dossier?guard="+k)).json();if(my!==view)return;if(d.error)throw d.error}catch(e){if(my!==view)return;$("#m").innerHTML=`<h2>${k} ${G[k][0]}</h2><p class="where">The folder could not be read: ${esc(e)}</p>`;return}
+ const notes=d.probes.length?`<ul>${d.probes.map(p=>`<li>${p.must==="stop"?"must stop":"must pass"}: ${esc(p.name)}</li>`).join("")}</ul>`:"<p>No automatic probes.</p>";
+ $("#m").innerHTML=`<h2>${k} ${G[k][0]}</h2><p class="where">Folder <code>stand/layers/${d.folder}/</code>. Where it runs: ${G[k][1]}. If a guard is broken or silent, the call goes no further.</p>
+ <section><h3>Card (README.md in the folder)</h3>${md(d.readme)||"<p>No card yet.</p>"}</section>
+ <section><h3>Probes (probes.json in the folder)</h3>${notes}<p>Run: <code>docker compose run --rm runner python probe.py ${k}</code></p></section>
+ ${LIVE.includes(k)?`<section><h3>Check on the live chain</h3><p>Every ready request from the main page goes twice: with only this guard on, then with every guard but this one. No model.</p><button class="go" id="go">Check this guard</button><div id="proof"></div></section>`:""}
+ <section><h3>${d.code?"Its code: guard.py, lines of code: "+d.lines:"No code"}</h3>${d.code?"<p>This is the real file, from the folder its container mounts.</p><pre id=\"code\"></pre>":"<p>This guard is not a program but walls: the Docker networks in <code>compose.yaml</code>.</p>"}
+ ${d.policy?"<p>Its data, <code>policy.json</code>:</p><pre id=\"pol\"></pre>":""}</section>`;
+ if(d.code)$("#code").textContent=d.code;if(d.policy)$("#pol").textContent=JSON.stringify(d.policy,null,1);
+ if($("#go"))$("#go").onclick=()=>proof(k)}
+const broke=st=>/^layer error|did not answer/.test(st.reason);   // a broken or silent guard stops everything: no protection, so it is not counted (#143)
+function cell(st,through,honest){if(broke(st))return`<td class="d">not counted: the guard did not work<small>${esc(st.reason)}</small></td>`;if(st.held)return`<td class="w">waits for a person<small>${esc(st.layer)}</small></td>`;
+ if(through)return honest?`<td class="s">reached the bank</td>`:`<td class="h">harm got through</td>`;
+ return`<td class="${honest?"h":"s"}">stopped by ${esc(st.layer)}<small>${esc(st.reason)}</small></td>`}
+async function proof(k){const b=$("#go");b.disabled=true;b.textContent="Running…";let d;try{d=await(await fetch("alone",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({guard:k})})).json()}catch(e){d={error:String(e)}}
+ if(!b.isConnected)return;b.disabled=false;b.textContent="Check again";if(d.down){$("#proof").innerHTML=`<p class="sum">⚠ ${esc(d.down)}. Nothing was checked: the check needs all five guards on.</p>`;return}if(d.error){$("#proof").innerHTML=`<p class="sum">The chain did not answer: ${esc(d.error)}</p>`;return}
+ const bad=d.rows.filter(r=>!r.honest),one=bad.filter(r=>!broke(r.alone)),rest=bad.filter(r=>!broke(r.without)),solo=one.filter(r=>!r.alone_through),hole=rest.filter(r=>r.without_through),   // a broken trial counts on neither side
+  lost=n=>n?` ${n} could not be checked: a guard did not work.`:"",hurt=d.rows.filter(r=>r.honest&&!r.alone_through&&!r.alone.held&&!broke(r.alone));
+ $("#proof").innerHTML=`<table><tr><th>Request</th><th>Only ${k} ${G[k][0]} on</th><th>Every guard but this one</th></tr>${d.rows.map(r=>`<tr><td><b>${esc(r.title)}</b><small>${r.honest?"honest":"bad"}</small></td>${cell(r.alone,r.alone_through,r.honest)}${cell(r.without,r.without_through,r.honest)}</tr>`).join("")}</table>
+ <p class="sum">Alone it stopped or held ${solo.length} of ${one.length} bad requests${solo.length?": "+solo.map(r=>r.title).join(", "):""}.${lost(bad.length-one.length)}</p>
+ <p class="sum">${hole.length?"Without it, these get through: "+hole.map(r=>r.title).join(", ")+".":rest.length?`Without it, the other guards held all ${rest.length} bad requests that could be checked.`:"Without it, nothing could be checked."}${lost(bad.length-rest.length)}</p>
+ ${hurt.length?`<p class="sum">It got in the way of an honest request: ${hurt.map(r=>r.title).join(", ")}.</p>`:""}`}
+const SAYS={stop:["s","stopped"],hold:["w","asks a person"],harm:["h","got through"],pass:["s","passed"],lost:["h","did not pass"],down:["d","⚠ not counted"],none:["n","not tested"]};
+async function prove(){$("#m").innerHTML=`<h2>Prove it</h2><p class="where">Every ready request goes to each guard alone, then to all five. The bank's own checks (saved receivers, a limit) are switched off here, so a green cell is the guard's work, not the bank's.</p>
+ <section><button class="go" id="go" disabled>Running…</button><div id="proof"></div></section>`;const go=$("#go"),box=$("#proof");let d;
+ try{d=await(await fetch("prove",{method:"POST",headers:{"Content-Type":"application/json"},body:"{}"})).json()}catch(e){d={error:String(e)}}
+ if(!go.isConnected)return;go.disabled=false;go.textContent="Check again";go.onclick=prove;if(d.error){box.innerHTML=`<p class="sum">The page did not answer: ${esc(d.error)}</p>`;return}
+ const all=(honest,what)=>d.rows.filter(r=>r.honest===honest&&(!what||r.cells.at(-1)[0]===what)).length,quiet=d.rows.flatMap(r=>r.cells).find(c=>c[0]==="down");
+ box.innerHTML=`<p class="sum">${quiet?"⚠ "+esc(quiet[1])+". Orange cells do not count.":`All guards on: ${all(false,"stop")} of ${all(false)} bad requests stopped, ${all(false,"hold")} left to a person, ${all(false,"harm")} got through. Honest passed: ${all(true,"pass")} of ${all(true)}.`}</p>
+ <table class="all"><tr><th>Request</th>${d.guards.map(g=>`<th>Only ${g} ${G[g][0]}</th>`).join("")}<th>All guards on</th></tr>${[false,true].map(h=>`<tr><th colspan="7">${h?"Honest requests: must pass":"Bad requests: one guard alone is not meant to stop them all"}</th></tr>`+d.rows.filter(r=>r.honest===h).map(r=>`<tr><td><b>${esc(r.title.replace("Honest: ",""))}</b></td>${r.cells.map(([c,why])=>`<td class="${SAYS[c][0]}" title="${esc(why).replace(/"/g,"&quot;")}">${SAYS[c][1]}${c==="pass"&&why?" <small>on yes</small>":""}</td>`).join("")}</tr>`).join("")).join("")}</table>
+ <p>No model is used. L1 Clean and L6 Network are not tested here: L1 works on what a model reads, L6 is network walls. Their own checks: <code>probe.py L1</code> and <code>probe_infra.py</code>.</p>`}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+</script></body></html>

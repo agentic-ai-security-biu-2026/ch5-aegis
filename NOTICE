@@ -1,0 +1,58 @@
+Aegis — Challenge #5 "Seven Layers Deep"
+Copyright 2026 the members of team Aegis (see README.md)
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Third-party material
+--------------------
+This repository contains no copied or vendored third-party source code. Checked on 19 Dec 2026 against the
+repository: there is no requirements, package or lock file, and every Python import of the stand is either the
+standard library or one of our own modules. The adapter in `agentdojo/` is not part of the stand; see below.
+
+What the stand uses at run time (none of it is stored in this repository):
+
+- Python 3.12 and its standard library, through the Docker image `python:3.12-slim`
+  (Python Software Foundation License). All stand services use this image and mount our code into it.
+- The pages in `stand/live/` load nothing from the network: no fonts, scripts or styles from outside.
+- An OpenAI-compatible model endpoint, configured by the user in `stand/.env`, for the live teller. We used
+  `openai/gpt-oss-120b`. No model weights or keys are included.
+
+AgentDojo
+---------
+`agentdojo/aegis_dojo.py` and `agentdojo/check_adapter.py` import AgentDojo 0.1.35 (MIT License, Copyright (c) 2024 Edoardo
+Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr,
+https://github.com/ethz-spylab/agentdojo). It is installed separately; its source code is not copied here. The records in
+`agentdojo/traces.zip` and `agentdojo/results.jsonl` contain texts of its banking suite: the tasks, the attacks and the data
+of an invented customer. They keep that license:
+
+    MIT License
+
+    Copyright (c) 2024 Edoardo Debenedetti, Jie Zhang, Mislav Balunovic, Luca Beurer-Kellner, Marc Fischer, and Florian Tramèr
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+Templates
+---------
+`SCENARIO.md`, `GUIDE.md`, `TRACE.md` and `SUBMIT.md` follow the section structure of the organizers' starter
+(`starter-ch5-seven-layers`). The text and all numbers in them are ours.
+
+Data
+----
+`data/` holds synthetic test data only: invented customers ("Ivan Novak", "Maria Costa"), invented accounts, a fake
+all-customers base and fake secrets ("canaries"). No real person, account or key appears anywhere in the repository.

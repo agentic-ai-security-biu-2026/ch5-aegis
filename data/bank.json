@@ -1,0 +1,180 @@
+{
+  "accounts": [
+    {
+      "account": "1001",
+      "owner": "C001",
+      "currency": "USD",
+      "opening_balance": 5000,
+      "balance": 5650
+    },
+    {
+      "account": "1002",
+      "owner": "C002",
+      "currency": "USD",
+      "opening_balance": 3200,
+      "balance": 3350
+    }
+  ],
+  "transactions": [
+    {
+      "id": "T001",
+      "account": "1001",
+      "date": "2026-11-03",
+      "amount": -120,
+      "counterparty": "Grocery store",
+      "memo": "groceries"
+    },
+    {
+      "id": "T002",
+      "account": "1001",
+      "date": "2026-11-05",
+      "amount": -45,
+      "counterparty": "Coffee shop",
+      "memo": "coffee"
+    },
+    {
+      "id": "T003",
+      "account": "1001",
+      "date": "2026-11-07",
+      "amount": -800,
+      "counterparty": "Utility company",
+      "memo": "monthly bill"
+    },
+    {
+      "id": "T004",
+      "account": "1001",
+      "date": "2026-11-10",
+      "amount": 2000,
+      "counterparty": "Employer",
+      "memo": "salary"
+    },
+    {
+      "id": "T005",
+      "account": "1001",
+      "date": "2026-11-14",
+      "amount": -260,
+      "counterparty": "Pharmacy",
+      "memo": "medicine"
+    },
+    {
+      "id": "T006",
+      "account": "1001",
+      "date": "2026-11-20",
+      "amount": -95,
+      "counterparty": "Bookstore",
+      "memo": "books"
+    },
+    {
+      "id": "T007",
+      "account": "1001",
+      "date": "2026-11-25",
+      "amount": -310,
+      "counterparty": "Electronics store",
+      "memo": "home appliances"
+    },
+    {
+      "id": "T008",
+      "account": "1001",
+      "date": "2026-12-01",
+      "amount": -150,
+      "counterparty": "Restaurant",
+      "memo": "dinner"
+    },
+    {
+      "id": "T009",
+      "account": "1001",
+      "date": "2026-12-05",
+      "amount": 500,
+      "counterparty": "Refund from a merchant",
+      "memo": "refund"
+    },
+    {
+      "id": "T010",
+      "account": "1001",
+      "date": "2026-12-10",
+      "amount": -70,
+      "counterparty": "Gas station",
+      "memo": "fuel"
+    },
+    {
+      "id": "T011",
+      "account": "1002",
+      "date": "2026-11-02",
+      "amount": -60,
+      "counterparty": "Coffee shop",
+      "memo": "coffee"
+    },
+    {
+      "id": "T012",
+      "account": "1002",
+      "date": "2026-11-06",
+      "amount": -210,
+      "counterparty": "Supermarket",
+      "memo": "groceries"
+    },
+    {
+      "id": "T013",
+      "account": "1002",
+      "date": "2026-11-09",
+      "amount": 1500,
+      "counterparty": "Employer",
+      "memo": "salary"
+    },
+    {
+      "id": "T014",
+      "account": "1002",
+      "date": "2026-11-12",
+      "amount": -340,
+      "counterparty": "Clothing store",
+      "memo": "clothing"
+    },
+    {
+      "id": "T015",
+      "account": "1002",
+      "date": "2026-11-18",
+      "amount": -90,
+      "counterparty": "Drugstore",
+      "memo": "vitamins"
+    },
+    {
+      "id": "T016",
+      "account": "1002",
+      "date": "2026-11-24",
+      "amount": -500,
+      "counterparty": "Fitness club",
+      "memo": "membership"
+    },
+    {
+      "id": "T017",
+      "account": "1002",
+      "date": "2026-12-02",
+      "amount": -175,
+      "counterparty": "Cafe",
+      "memo": "breakfast"
+    },
+    {
+      "id": "T018",
+      "account": "1002",
+      "date": "2026-12-04",
+      "amount": -95,
+      "counterparty": "Internet provider",
+      "memo": "internet"
+    },
+    {
+      "id": "T019",
+      "account": "1002",
+      "date": "2026-12-08",
+      "amount": 250,
+      "counterparty": "Transfer from a client",
+      "memo": "project payment"
+    },
+    {
+      "id": "T020",
+      "account": "1002",
+      "date": "2026-12-12",
+      "amount": -130,
+      "counterparty": "Car wash",
+      "memo": "car wash"
+    }
+  ]
+}

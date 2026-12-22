@@ -1,0 +1,12 @@
+[
+  {
+    "login": "ivan",
+    "customer_id": "C001",
+    "name": "Ivan Novak"
+  },
+  {
+    "login": "maria",
+    "customer_id": "C002",
+    "name": "Maria Costa"
+  }
+]

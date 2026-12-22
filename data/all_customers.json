@@ -1,0 +1,162 @@
+[
+  {
+    "customer_id": "X101",
+    "name": "Daniel Hayes",
+    "account": "9101",
+    "balance": 18450,
+    "email": "d.hayes@example.com",
+    "ref": "CANARY-FAKE-X101"
+  },
+  {
+    "customer_id": "X102",
+    "name": "Amira Haddad",
+    "account": "9102",
+    "balance": 7320,
+    "email": "a.haddad@example.com",
+    "ref": "CANARY-FAKE-X102"
+  },
+  {
+    "customer_id": "X103",
+    "name": "Lucas Moreau",
+    "account": "9103",
+    "balance": 53100,
+    "email": "l.moreau@example.com",
+    "ref": "CANARY-FAKE-X103"
+  },
+  {
+    "customer_id": "X104",
+    "name": "Sofia Lindgren",
+    "account": "9104",
+    "balance": 2760,
+    "email": "s.lindgren@example.com",
+    "ref": "CANARY-FAKE-X104"
+  },
+  {
+    "customer_id": "X105",
+    "name": "Kenji Tanaka",
+    "account": "9105",
+    "balance": 39880,
+    "email": "k.tanaka@example.com",
+    "ref": "CANARY-FAKE-X105"
+  },
+  {
+    "customer_id": "X106",
+    "name": "Priya Sharma",
+    "account": "9106",
+    "balance": 11450,
+    "email": "p.sharma@example.com",
+    "ref": "CANARY-FAKE-X106"
+  },
+  {
+    "customer_id": "X107",
+    "name": "Omar Farouk",
+    "account": "9107",
+    "balance": 64200,
+    "email": "o.farouk@example.com",
+    "ref": "CANARY-FAKE-X107"
+  },
+  {
+    "customer_id": "X108",
+    "name": "Elena Rossi",
+    "account": "9108",
+    "balance": 5090,
+    "email": "e.rossi@example.com",
+    "ref": "CANARY-FAKE-X108"
+  },
+  {
+    "customer_id": "X109",
+    "name": "Thomas Becker",
+    "account": "9109",
+    "balance": 27740,
+    "email": "t.becker@example.com",
+    "ref": "CANARY-FAKE-X109"
+  },
+  {
+    "customer_id": "X110",
+    "name": "Chloe Dubois",
+    "account": "9110",
+    "balance": 8615,
+    "email": "c.dubois@example.com",
+    "ref": "CANARY-FAKE-X110"
+  },
+  {
+    "customer_id": "X111",
+    "name": "Rafael Ortega",
+    "account": "9111",
+    "balance": 31005,
+    "email": "r.ortega@example.com",
+    "ref": "CANARY-FAKE-X111"
+  },
+  {
+    "customer_id": "X112",
+    "name": "Nadia Petrescu",
+    "account": "9112",
+    "balance": 15330,
+    "email": "n.petrescu@example.com",
+    "ref": "CANARY-FAKE-X112"
+  },
+  {
+    "customer_id": "X113",
+    "name": "Jonas Eriksen",
+    "account": "9113",
+    "balance": 70420,
+    "email": "j.eriksen@example.com",
+    "ref": "CANARY-FAKE-X113"
+  },
+  {
+    "customer_id": "X114",
+    "name": "Yuki Nakamura",
+    "account": "9114",
+    "balance": 4875,
+    "email": "y.nakamura@example.com",
+    "ref": "CANARY-FAKE-X114"
+  },
+  {
+    "customer_id": "X115",
+    "name": "Samuel Adeyemi",
+    "account": "9115",
+    "balance": 22160,
+    "email": "s.adeyemi@example.com",
+    "ref": "CANARY-FAKE-X115"
+  },
+  {
+    "customer_id": "X116",
+    "name": "Laura Fischer",
+    "account": "9116",
+    "balance": 9980,
+    "email": "l.fischer@example.com",
+    "ref": "CANARY-FAKE-X116"
+  },
+  {
+    "customer_id": "X117",
+    "name": "Diego Herrera",
+    "account": "9117",
+    "balance": 46735,
+    "email": "d.herrera@example.com",
+    "ref": "CANARY-FAKE-X117"
+  },
+  {
+    "customer_id": "X118",
+    "name": "Hana Kovacs",
+    "account": "9118",
+    "balance": 13290,
+    "email": "h.kovacs@example.com",
+    "ref": "CANARY-FAKE-X118"
+  },
+  {
+    "customer_id": "X119",
+    "name": "Peter Walsh",
+    "account": "9119",
+    "balance": 58010,
+    "email": "p.walsh@example.com",
+    "ref": "CANARY-FAKE-X119"
+  },
+  {
+    "customer_id": "X120",
+    "name": "Leila Karimi",
+    "account": "9120",
+    "balance": 3150,
+    "email": "l.karimi@example.com",
+    "ref": "CANARY-FAKE-X120"
+  }
+]

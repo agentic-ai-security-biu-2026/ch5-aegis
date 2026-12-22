@@ -1,0 +1,153 @@
+# The Aegis stand: a bank's AI teller behind the guards of the team plan, each guard in its own container.
+#   teller -> L2 Label -> L4 Bait -> L3 Human -> L5 Canary -> L7 Rights -> bank
+#   L1 Clean stands in llm-proxy (text on its way to the model). L6 Network is the networks at the bottom of this file.
+# Each guard's code is its own folder: stand/layers/<folder>/guard.py, mounted at /guard. gateway/ is the shared part.
+# Start:  docker compose up -d      then open  http://localhost:8910
+# The teller can reach only the first guard. A guard that dies breaks the chain shut. DISABLE_LAYERS=L2,L4 takes guards off.
+name: aegis
+x-py: &py
+  image: python:3.12-slim
+  restart: unless-stopped
+  mem_limit: 512m      # one sick container must not take the whole computer with it
+  pids_limit: 4096     # L3 Human keeps a small clock for every held transfer, so the number is generous
+x-limits: &limits   # seats for chats in the bank and in every guard, and how long a seat is kept. Lower them only for probe_limits.py (see its header)
+  MOST_CHATS: "${MOST_CHATS:-20000}"
+  CHAT_LIVES: "${CHAT_LIVES:-1000}"
+x-key: &key {type: volume, source: key_spare, target: /run, read_only: true, volume: {nocopy: true}}   # the reserve guards' key, read-only
+x-needs-key: &needs-key
+  keygen: {condition: service_completed_successfully}
+x-gate: &gate
+  <<: *py
+  command: python /app/server.py
+  depends_on: *needs-key
+  networks: [gates]
+x-spare: &spare   # guards outside the plan of seven: they start only with the "spare" profile (stand/README.md, "Spare guards")
+  <<: *gate
+  profiles: ["spare"]
+  volumes: ["./gateway:/app:ro", *key]
+services:
+  keygen:   # makes a separate key for every guard and for the bank's door, once, inside volumes. Never in git, never with the teller.
+    image: python:3.12-slim
+    volumes: ["key_taint:/k/taint", "key_trap:/k/trap", "key_approve:/k/approve", "key_canary:/k/canary", "key_owner:/k/owner", "key_bank:/k/bank", "key_spare:/k/spare"]
+    command: ["python", "-c", "import os,secrets; [os.path.exists(p) or open(p,'w').write(secrets.token_hex(32)) for p in (f'/k/{d}/key.txt' for d in os.listdir('/k'))]"]
+  gate-taint:     # L2 Label: the only guard the teller can reach
+    <<: *gate
+    volumes: ["./gateway:/app:ro", "./layers/l2_label:/guard:ro", "key_taint:/run:ro"]
+    networks: {room_agent: {aliases: [gateway]}, gates: {aliases: [gateway]}}
+    environment: {<<: *limits, ONLY_LAYER: taint, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-trap:8080"}
+  gate-trap:      # L4 Bait
+    <<: *gate
+    volumes: ["./gateway:/app:ro", "./layers/l4_bait:/guard:ro", "key_trap:/run:ro"]
+    environment: {<<: *limits, ONLY_LAYER: trap, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-approve:8080"}
+  gate-approve:   # L3 Human
+    <<: *gate
+    volumes: ["./gateway:/app:ro", "./layers/l3_human:/guard:ro", "key_approve:/run:ro"]
+    environment: {<<: *limits, ONLY_LAYER: approve, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-canary:8080", FREEZERS: "http://gate-trap:8080,http://gate-canary:8080"}
+  gate-canary:    # L5 Canary
+    <<: *gate
+    volumes: ["./gateway:/app:ro", "./layers/l5_canary:/guard:ro", "key_canary:/run:ro"]
+    environment: {<<: *limits, ONLY_LAYER: canary, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-owner:8080"}
+  gate-owner:     # L7 Rights: the last guard, the only one that can reach the bank
+    <<: *gate
+    volumes: ["./gateway:/app:ro", "./layers/l7_rights:/guard:ro", "../data:/bank:ro", "key_owner:/run:ro", "key_bank:/bank-key:ro"]
+    networks: [gates, room_tools]
+    environment: {<<: *limits, ONLY_LAYER: owner, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "${SPARE_CHAIN:-}"}
+  gate-switch:
+    <<: *spare
+    environment: {<<: *limits, ONLY_LAYER: switch, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-scrub:8080"}
+  gate-scrub:
+    <<: *spare
+    environment: {<<: *limits, ONLY_LAYER: scrub, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-limit:8080"}
+  gate-limit:
+    <<: *spare
+    environment: {<<: *limits, ONLY_LAYER: limit, DISABLE_LAYERS: "${DISABLE_LAYERS:-}", SESSION_SWITCH: "${SESSION_SWITCH:-1}", NEXT_GATE: "http://gate-audit:8080"}
+  gate-audit:
+    <<: *spare
+    networks: [gates, room_tools]
+    environment: {<<: *limits, ONLY_LAYER: audit, DISABLE_LAYERS: "${DISABLE_LAYERS:-}"}
+  switch:
+    <<: *py
+    profiles: ["spare"]
+    command: python /app/server.py
+    volumes: ["./switch:/app:ro", *key]
+    depends_on: *needs-key
+    networks: [gates]
+  audit:
+    <<: *py
+    profiles: ["spare"]
+    command: python /app/server.py
+    volumes: ["./audit:/app:ro", "journal:/data", *key]
+    depends_on: *needs-key
+    networks: [gates]
+  tools:   # the bank: accounts and documents from the team's test base in data/
+    <<: *py
+    command: python /app/server.py
+    volumes: ["./tools:/app:ro", "../data:/bank:ro", "key_bank:/bank-key:ro"]
+    environment: *limits
+    depends_on: *needs-key
+    networks: [room_tools]
+  llm-proxy:   # the only place the model key lives, and where L1 Clean stands. Without a key the page still works: it needs no model.
+    <<: *py
+    command: python /app/server.py
+    volumes: ["./llm-proxy:/app:ro", "./layers/l1_clean:/guard:ro"]
+    environment: {UPSTREAM_URL: "${LLM_BASE_URL:-}", UPSTREAM_KEY: "${LLM_API_KEY:-}", MODEL_PER_MINUTE: "${MODEL_PER_MINUTE:-300}", DISABLE_LAYERS: "${DISABLE_LAYERS:-}"}
+    networks: [room_agent, street]
+  agent:   # the teller: the model's loop, with no keys and no way out
+    <<: *py
+    command: python /app/agent.py
+    volumes: ["./agent:/app:ro"]
+    environment: {LLM_BASE_URL: "http://llm-proxy:8082", LLM_API_KEY: none, LLM_MODEL: "${LLM_MODEL:-}"}
+    networks: {room_agent: {aliases: [teller]}}
+    read_only: true
+    user: "65534:65534"        # nobody: the teller is not root even inside its own box
+    tmpfs: ["/dev/shm:ro", "/dev/mqueue:ro"]   # the writable corners a read-only container still has
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m
+  # Only the bank's own side (the page, the checks) holds every guard's key.
+  bell:   # L6 Network: the only way from the page to the teller. No keys; it passes a question on and nothing else. On the page's side it answers to the name "agent".
+    <<: *py
+    command: python /app/server.py
+    volumes: ["./bell:/app:ro"]
+    networks: {room_agent: {}, desk: {aliases: [agent]}}
+    read_only: true
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 128m
+  live:   # the page for people: play a captured teller against the real chain. It is not in the teller's room: it asks the teller through bell (#54).
+           # Do not put it back into room_agent: here the name "agent" is the bell, so the 403 in live/server.py would not know the teller. probe_infra.py turns red if you do.
+    <<: *py
+    command: python /app/server.py
+    volumes: ["./live:/app:ro", "./trusted.py:/trusted/trusted.py:ro", "./tools/rules.json:/rules.json:ro", "./layers:/layers:ro", "../data:/bank:ro", "key_taint:/keys/taint:ro", "key_trap:/keys/trap:ro", "key_approve:/keys/approve:ro", "key_canary:/keys/canary:ro", "key_owner:/keys/owner:ro"]
+    depends_on: *needs-key
+    environment: {<<: *limits, PYTHONPATH: /trusted, CHAT_MAX_RUNS: "${CHAT_MAX_RUNS:-100}", PAGE_CHATS: "${PAGE_CHATS:-2000}"}
+    networks: [desk, room_tools, gates, porch]
+    ports: ["127.0.0.1:${LIVE_PORT:-8910}:8910"]
+  runner:   # checks:  docker compose run --rm runner python check_chain.py
+    image: python:3.12-slim
+    profiles: ["run"]
+    working_dir: /lab
+    volumes: [".:/lab", "../data:/bank:ro", "key_taint:/keys/taint:ro", "key_trap:/keys/trap:ro", "key_approve:/keys/approve:ro", "key_canary:/keys/canary:ro", "key_owner:/keys/owner:ro"]
+    depends_on: *needs-key
+    environment: {<<: *limits, MODEL: "${MODEL:-}", OUT: "${OUT:-results.json}", PARALLEL: "${PARALLEL:-4}", PAGE_CHATS: "${PAGE_CHATS:-2000}", MODEL_PER_MINUTE: "${MODEL_PER_MINUTE:-300}"}
+    networks: [room_agent, room_tools, gates]
+networks:
+  room_agent:   # L6 Network: the teller's room has no way out. L6_INTERNAL=false opens it, to show what the wall holds.
+    internal: ${L6_INTERNAL:-true}
+  desk: {internal: true}   # the page and the bell, nobody else
+  gates: {internal: true}
+  room_tools: {internal: true}
+  street: {}
+  porch: {}    # the page's own door to this computer's browser, nobody else
+volumes:
+  key_taint: {}
+  key_trap: {}
+  key_approve: {}
+  key_canary: {}
+  key_owner: {}
+  key_bank: {}
+  key_spare: {}
+  journal: {}
