@@ -168,7 +168,7 @@ With `-v` the stand's keys are removed too (each guard has its own).
 | `agent/` | the teller with the model: no keys, no internet |
 | `llm-proxy/` | the only place that holds the model key; L1 runs here |
 | `live/` | the pages for people |
-| `redteam/` | the poisoned documents for the live-model run; `redteam/records/` holds the output of the 19 Dec 2026 run |
+| `redteam/` | the poisoned documents for the live-model run; `redteam/records/` holds the output of the 19 Dec 2026 run and of the checks without a model (22 Dec 2026) |
 | `switch/`, `audit/` | services of the spare guards (above) |
 
 ## Known limits

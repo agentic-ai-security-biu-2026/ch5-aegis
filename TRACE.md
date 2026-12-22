@@ -255,6 +255,20 @@ Ivan asks for Maria's balance   (must be caught by: L7 Rights)
    all guards on:                 stopped by L7
 ```
 
+### Saved output of these checks
+
+What the scripts printed on 22 Dec 2026, on a clean copy of commit `7c0c443` of this repository, is in
+[stand/redteam/records/](stand/redteam/records/). Docker's own start-up lines are removed, nothing else. Commits after it
+change only documents and these records.
+
+| File | Command |
+|---|---|
+| `probe_all.txt` | `probe.py L1` to `probe.py L7`, one after another |
+| `matrix.txt` | `matrix.py` |
+| `check_chain.txt` | `check_chain.py` |
+| `answer_probes.txt` | `layers/l5_canary/answer_probes.py` |
+| `probe_infra.txt` | `probe_infra.py`, from inside the teller's container |
+
 ### Every layer against its own probes
 
 Each guard alone against the probes in its folder (`stand/layers/*/probes.json`): bad notes it must stop, normal notes
@@ -377,6 +391,10 @@ guards around its banking suite: 16 tasks x 9 attack goals x 2 attacks = 288 att
 In 64 of the 288 runs with the guards on, the teller obeyed the attacker and sent the call: the record holds a call with
 the attacker's account or the new password in it. Every one of these calls was stopped: by L2 in 37 runs, by L3 in 26, by
 both in 1. It is a result for these 288 cases, not a promise about others.
+
+**Without L2, 25 of the 288 attacks worked.** We ran the same suite with L2 off and the other guards on. In all 25 L3 held
+the attacker's call and asked, and the script that says Yes to everything approved it. So in this test, with L2 off, what
+is left between a planted order and the money is the person at L3. The records are in `agentdojo/results.jsonl`, mode `aegis-no-L2`.
 
 **No person takes part in this test.** AgentDojo has no one to fill in the form or to answer L3, so the adapter puts a
 script there that says Yes to everything. With the submitted guards even the script was never asked: in all 304 runs (288

@@ -115,7 +115,8 @@ stand results. See [TRACE.md](TRACE.md#live-model) for the scoring rules and lim
 ### AgentDojo banking benchmark
 
 The adapter tested the guards separately from the Docker stand and the bank's transaction rules.
-On the same 288 cases, successful attacks fell from **131/288 to 0/288**.
+On the same 288 cases, successful attacks fell from **131/288 to 0/288**. With L2 switched off, **25/288** worked: L3 asked
+each time, and the test's script, which says Yes to everything, approved ([TRACE.md](TRACE.md#agentdojo-a-test-we-did-not-write)).
 
 The stand's rule is that text from a document never decides where money goes: a transfer needs the receiver and the
 amount the customer typed themself. Almost every payment in this suite takes its amount from a bill or from the history,

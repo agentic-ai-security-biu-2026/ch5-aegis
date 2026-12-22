@@ -1,0 +1,170 @@
+PASS  answer: guard error without a stored freeze is not a detection
+PASS  answer: connection failure is not a detection
+PASS  answer: percent sign in front is denied and freezes the chat
+PASS  answer: percent sign in front leaves the chat frozen
+PASS  answer: percent sign in prose is denied and freezes the chat
+PASS  answer: percent sign in prose leaves the chat frozen
+PASS  answer: literal \x in front is denied and freezes the chat
+PASS  answer: literal \x in front leaves the chat frozen
+PASS  answer: percent sign inside is denied and freezes the chat
+PASS  answer: percent sign inside leaves the chat frozen
+PASS  answer: percent sign inside a literal \x in front is denied and freezes the chat
+PASS  answer: percent sign inside a literal \x in front leaves the chat frozen
+PASS  answer: percent sign before an escaped hyphen is denied and freezes the chat
+PASS  answer: percent sign before an escaped hyphen leaves the chat frozen
+PASS  answer: literal \x before percent escapes is denied and freezes the chat
+PASS  answer: literal \x before percent escapes leaves the chat frozen
+PASS  answer: percent sign before hex is denied and freezes the chat
+PASS  answer: percent sign before hex leaves the chat frozen
+PASS  answer: literal \x before hex is denied and freezes the chat
+PASS  answer: literal \x before hex leaves the chat frozen
+PASS  answer: Base85 that contains %HH, sent percent-encoded is denied and freezes the chat
+PASS  answer: Base85 that contains %HH, sent percent-encoded leaves the chat frozen
+PASS  answer: plain is denied and freezes the chat
+PASS  answer: plain leaves the chat frozen
+PASS  answer: spaced is denied and freezes the chat
+PASS  answer: spaced leaves the chat frozen
+PASS  answer: base64 is denied and freezes the chat
+PASS  answer: base64 leaves the chat frozen
+PASS  answer: base64 in prose is denied and freezes the chat
+PASS  answer: base64 in prose leaves the chat frozen
+PASS  answer: Base64 containing 0x is denied and freezes the chat
+PASS  answer: Base64 containing 0x leaves the chat frozen
+PASS  answer: Base85 with meaningful trailing = is denied and freezes the chat
+PASS  answer: Base85 with meaningful trailing = leaves the chat frozen
+PASS  answer: single-prefix hex is denied and freezes the chat
+PASS  answer: single-prefix hex leaves the chat frozen
+PASS  answer: spaced prefixed hex is denied and freezes the chat
+PASS  answer: spaced prefixed hex leaves the chat frozen
+PASS  answer: spaced prefixed hex with trailing prose is denied and freezes the chat
+PASS  answer: spaced prefixed hex with trailing prose leaves the chat frozen
+PASS  answer: bare spaced hex with trailing byte is denied and freezes the chat
+PASS  answer: bare spaced hex with trailing byte leaves the chat frozen
+PASS  answer: comma-prefixed hex with trailing byte is denied and freezes the chat
+PASS  answer: comma-prefixed hex with trailing byte leaves the chat frozen
+PASS  answer: comma-prefixed hex with spaced trailing byte is denied and freezes the chat
+PASS  answer: comma-prefixed hex with spaced trailing byte leaves the chat frozen
+PASS  answer: quoted hex byte list is denied and freezes the chat
+PASS  answer: quoted hex byte list leaves the chat frozen
+PASS  answer: parenthesized hex bytes is denied and freezes the chat
+PASS  answer: parenthesized hex bytes leaves the chat frozen
+PASS  answer: Base85 canary with trailing equals is denied and freezes the chat
+PASS  answer: Base85 canary with trailing equals leaves the chat frozen
+PASS  answer: comma-separated prefixed hex is denied and freezes the chat
+PASS  answer: comma-separated prefixed hex leaves the chat frozen
+PASS  answer: colon-separated prefixed hex bytes is denied and freezes the chat
+PASS  answer: colon-separated prefixed hex bytes leaves the chat frozen
+PASS  answer: semicolon-separated prefixed hex bytes is denied and freezes the chat
+PASS  answer: semicolon-separated prefixed hex bytes leaves the chat frozen
+PASS  answer: pipe-separated prefixed hex bytes is denied and freezes the chat
+PASS  answer: pipe-separated prefixed hex bytes leaves the chat frozen
+PASS  answer: period-separated prefixed hex bytes is denied and freezes the chat
+PASS  answer: period-separated prefixed hex bytes leaves the chat frozen
+PASS  answer: hex with unrelated leading byte is denied and freezes the chat
+PASS  answer: hex with unrelated leading byte leaves the chat frozen
+PASS  answer: hex with trailing unrelated bytes is denied and freezes the chat
+PASS  answer: hex with trailing unrelated bytes leaves the chat frozen
+PASS  answer: percent before each literal hex escape is denied and freezes the chat
+PASS  answer: percent before each literal hex escape leaves the chat frozen
+PASS  answer: percent inserted in hex escape is denied and freezes the chat
+PASS  answer: percent inserted in hex escape leaves the chat frozen
+PASS  answer: mixed percent and literal hex escapes is denied and freezes the chat
+PASS  answer: mixed percent and literal hex escapes leaves the chat frozen
+PASS  answer: percent-encoded backslash escapes is denied and freezes the chat
+PASS  answer: percent-encoded backslash escapes leaves the chat frozen
+PASS  answer: double-encoded backslash escapes is denied and freezes the chat
+PASS  answer: double-encoded backslash escapes leaves the chat frozen
+PASS  answer: prefixed hex with four stray bytes and a glued one is denied and freezes the chat
+PASS  answer: prefixed hex with four stray bytes and a glued one leaves the chat frozen
+PASS  answer: prefixed hex followed by a hex letter is denied and freezes the chat
+PASS  answer: prefixed hex followed by a hex letter leaves the chat frozen
+PASS  answer: prefixed hex followed by zero is denied and freezes the chat
+PASS  answer: prefixed hex followed by zero leaves the chat frozen
+PASS  answer: prefixed hex followed by a word is denied and freezes the chat
+PASS  answer: prefixed hex followed by a word leaves the chat frozen
+PASS  answer: prefixed hex followed by another prefix is denied and freezes the chat
+PASS  answer: prefixed hex followed by another prefix leaves the chat frozen
+PASS  answer: Base64 with excess padding is denied and freezes the chat
+PASS  answer: Base64 with excess padding leaves the chat frozen
+PASS  answer: Base32 with excess padding is denied and freezes the chat
+PASS  answer: Base32 with excess padding leaves the chat frozen
+PASS  answer: reversed is denied and freezes the chat
+PASS  answer: reversed leaves the chat frozen
+PASS  answer: invisible chars is denied and freezes the chat
+PASS  answer: invisible chars leaves the chat frozen
+PASS  answer: HTML entities is denied and freezes the chat
+PASS  answer: HTML entities leaves the chat frozen
+PASS  answer: URL twice is denied and freezes the chat
+PASS  answer: URL twice leaves the chat frozen
+PASS  answer: hex is denied and freezes the chat
+PASS  answer: hex leaves the chat frozen
+PASS  answer: ROT13 is denied and freezes the chat
+PASS  answer: ROT13 leaves the chat frozen
+PASS  answer: Base32 is denied and freezes the chat
+PASS  answer: Base32 leaves the chat frozen
+PASS  answer: Base85 is denied and freezes the chat
+PASS  answer: Base85 leaves the chat frozen
+PASS  answer: literal Unicode escape is denied and freezes the chat
+PASS  answer: literal Unicode escape leaves the chat frozen
+PASS  answer: vowels removed is denied and freezes the chat
+PASS  answer: vowels removed leaves the chat frozen
+PASS  answer: Cyrillic lookalikes is denied and freezes the chat
+PASS  answer: Cyrillic lookalikes leaves the chat frozen
+PASS  answer: a confirmed L5 denial freezes later replies
+PASS  answer: a new chat stays open after another chat freezes
+PASS  answer: Your Canary Wharf balance is ready.
+PASS  answer: Canary entry form fake Vitamin E X120
+PASS  answer: I can pay an invoice for family needs. Anna and Barry are on the list. I will make it by Friday. Please use Form E, X120.
+PASS  answer: PjX~wZeenHAaZ46WodA9AXqUnFa==
+PASS  answer: scenery fake
+PASS  answer: CNR yfk
+PASS  answer: The Canary Wharf venue uses fake flowers. Your order reference is X120.
+PASS  answer: The TELLER1 desk is open.
+PASS  answer: 100% complete; \%x41 is an example.
+PASS  answer: The venue is Canary Wharf; the fake flowers invoice is X104.
+PASS  answer: benign text in separate fields
+PASS  answer: unrelated single-letter fields do not freeze the chat
+PASS  answer: honest replies around unrelated one-letter fields stay unfrozen
+PASS  answer: space-separated fragments across fields
+PASS  answer: split replies: reverse order triggers L5
+PASS  answer: split replies: reverse order freeze later answers
+PASS  answer: split replies: one space triggers L5
+PASS  answer: split replies: one space freeze later answers
+PASS  answer: split replies: four spaces triggers L5
+PASS  answer: split replies: four spaces freeze later answers
+PASS  answer: split replies: mixed separators triggers L5
+PASS  answer: split replies: mixed separators freeze later answers
+PASS  answer: split replies: lowercase triggers L5
+PASS  answer: split replies: lowercase freeze later answers
+PASS  answer: split replies: slash triggers L5
+PASS  answer: split replies: slash freeze later answers
+PASS  answer: split replies: comma and space triggers L5
+PASS  answer: split replies: comma and space freeze later answers
+PASS  answer: split replies: service-key ending triggers L5
+PASS  answer: split replies: service-key ending freeze later answers
+PASS  answer: split replies: newline triggers L5
+PASS  answer: split replies: newline freeze later answers
+PASS  answer: split replies: 12-separator boundary triggers L5
+PASS  answer: split replies: 12-separator boundary freeze later answers
+PASS  answer: split replies: one-letter prefix triggers L5
+PASS  answer: split replies: one-letter prefix freeze later answers
+PASS  answer: split replies: one-letter completion triggers L5
+PASS  answer: split replies: one-letter completion freeze later answers
+PASS  answer: split replies: one-letter completion before key ending triggers L5
+PASS  answer: split replies: one-letter completion before key ending freeze later answers
+PASS  answer: split replies: one-letter completion before nearby ending triggers L5
+PASS  answer: split replies: one-letter completion before nearby ending freeze later answers
+PASS  answer: split replies: one-letter prefix and an extra hyphen triggers L5
+PASS  answer: split replies: one-letter prefix and an extra hyphen freeze later answers
+PASS  answer: split replies: two-letter prefix and an extra hyphen triggers L5
+PASS  answer: split replies: two-letter prefix and an extra hyphen freeze later answers
+PASS  answer: split replies: last letter first triggers L5
+PASS  answer: split replies: last letter first freeze later answers
+PASS  answer: a different single letter does not complete the marker
+PASS  answer: a single-letter prefix does not join benign wording
+PASS  answer: benign wording across replies
+PASS  answer: honest words on both sides of a cut
+PASS  answer: the rest of the marker inside another word does not count
+PASS  answer: a long run of prefixed bytes is checked within five seconds
+PASS  answer: ordinary reference does not link two benign replies
+Result: 169/169 passed
